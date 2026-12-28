@@ -1,20 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.d6b415cf.css",
-    "main.js": "/static/js/main.6aa056d3.js",
+    "main.css": "/static/css/main.4fa7b791.css",
+    "main.js": "/static/js/main.51f7f1c9.js",
     "static/js/787.4b24f717.chunk.js": "/static/js/787.4b24f717.chunk.js",
-    "static/media/pub2.png": "/static/media/pub2.d62f148ca4bfc8331373.png",
     "static/media/me.jpg": "/static/media/me.06fc2959e44ad30a02d0.jpg",
-    "static/media/pub1.png": "/static/media/pub1.4c20e90d30a2ec6acbe8.png",
-    "static/media/mac.png": "/static/media/mac.848d8d0dd8f0121ddf41.png",
-    "static/media/nju.png": "/static/media/nju.5a63459bbb83e41bc70c.png",
+    "static/media/toronto.svg": "/static/media/toronto.d591da3d0297f4f8a5b8.svg",
     "index.html": "/index.html",
-    "main.d6b415cf.css.map": "/static/css/main.d6b415cf.css.map",
-    "main.6aa056d3.js.map": "/static/js/main.6aa056d3.js.map",
+    "static/media/maple.svg": "/static/media/maple.a4493c155f077ff638bf7ae76fb9fd64.svg",
+    "main.4fa7b791.css.map": "/static/css/main.4fa7b791.css.map",
+    "main.51f7f1c9.js.map": "/static/js/main.51f7f1c9.js.map",
     "787.4b24f717.chunk.js.map": "/static/js/787.4b24f717.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d6b415cf.css",
-    "static/js/main.6aa056d3.js"
+    "static/css/main.4fa7b791.css",
+    "static/js/main.51f7f1c9.js"
   ]
 }

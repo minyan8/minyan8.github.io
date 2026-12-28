@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#b6c8ed" stroke-width="1.4">
+    <!-- Harbourfront and the towers of the financial district -->
+    <path fill="#eaf0fe" d="M18 154v-10h20v-9h17v-18h13v10h10v-19h11V96h7v34h12v-24h16v21h14v-9h22V96h11V74h8v22h6v36h24v-16h10V92h8v-5h10v33h17V97h6V78h14v37h15V91h11v15h21V86h10V66h13v43h10V94h14v25h9V92h19v38h9V97h11v19h12v13h10v-23h11v33h19v-10h17v15h21v10z"/>
+    <path d="M90 95V80m84-6v-9m165 1V54m-4 12v-6m91 37v-9m-174 36v-15h6v15"/>
+  </g>
+  <g stroke="#7499e1" stroke-width="1.55" fill="#f4f7fe">
+    <path d="M4 154h532M32 154v-5h22v-6h25v11m-17-11v-6h10v6"/>
+    <!-- Retractable stadium roof and CN Tower -->
+    <path d="M82 154v-9q9-19 46-19t47 19v9zm0-9h93m-77 0q2-12 21-18m42 18q-2-12-21-18m-50 22h77"/>
+    <path d="m187 154 10-85h7l10 85zm13.5-85v85m-7-85-5-5v-7l5-3h14l5 3v7l-5 5zm-5-10h24m-24 4h24m-19 3h14M198 54l1-29h3l1 29zm2.5-29V4m-3 26h6m-6 3h6"/>
+    <path d="M223 154v-25h8v-5h10v5h6v25m-17-20v15m5-15v15m5-15v15"/>
+    <path d="M255 154v-33l14-6v39m0-18h11v-28h14v46m-10-40v27m5-27v27m5-17h11V77l7-8 10 8v77m-17-77h17m-10-8v60m5-50v50"/>
+    <path d="M299 154v-20h34v20m-29-13h24m-24 6h24m5 7v-43h18v43m-13-37h8m-8 6h8m-8 6h8m5 25v-21h8V77h18v77m-18-72h18m-13 2v63m7-63v63"/>
+    <path d="M377 154v-31h12v-16h11v34h11v-21l14-5v39m-39 0v-13h10v13m29 0v-19h8v-7h14v26m0-8h12v-6h20v14m0-6h25v6"/>
+  </g>
+  <path stroke="#a6bdec" stroke-width="1.6" d="M40 162h74m21 0h98m48 0h115m34 0h60m-409 9h89m19 0h23m28 0h60m30 0h125m-273 9h37m70 0h52m35 0h26m-193 6h9"/>
+</svg>
