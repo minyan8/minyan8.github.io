@@ -1,62 +1,42 @@
-import React, { useState, useEffect } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import { mainBody, repos, about, skills, jobs, publication } from "../editable-stuff/config.js";
-import { NavLink } from "./home/migration";
+import React, { useState } from "react";
+import { email } from "../editable-stuff/config";
 
-const Navigation = React.forwardRef((props, ref) => {
-  const [isScrolled, setIsScrolled] = useState(false);
+export function Arrow() {
+  return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3.5 12.5l9-9m-8 0h8v8" />
+  </svg>;
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
-    <Navbar
-      ref={ref}
-      className={`fixed-top transition-all ${isScrolled ? "glass-panel py-2" : "bg-transparent py-4"}`}
-      expand="lg"
-      style={{ transition: "all 0.3s ease" }}
-    >
-      <Container>
-        <Navbar.Brand className="navbar-brand" href={process.env.PUBLIC_URL + "/#home"} style={{ fontWeight: 500, fontSize: 'clamp(1rem, 2vw, 1.1rem)', letterSpacing: '-0.01em' }}>
-          {mainBody.firstName}
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" className="toggler border-0">
-          <span className="navbar-toggler-icon"></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            {about.show && (
-              <NavLink href={process.env.PUBLIC_URL + "/#aboutme"}>About</NavLink>
-            )}
-            {jobs.show && (
-              <NavLink href={process.env.PUBLIC_URL + "/#workexperience"}>Work</NavLink>
-            )}
-            {publication.show && (
-              <NavLink href={process.env.PUBLIC_URL + "/#publication"}>Publication</NavLink>
-            )}
-            {repos.show && (
-              <NavLink href={process.env.PUBLIC_URL + "/#projects"}>Projects</NavLink>
-            )}
-            {skills.show && (
-              <NavLink href={process.env.PUBLIC_URL + "/#skills"}>Skills</NavLink>
-            )}
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header onKeyDown={event => {
+      if (event.key === "Escape" && open) {
+        close();
+        event.currentTarget.querySelector("button").focus();
+      }
+    }} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) close();
+    }}>
+      <div className="wrap bar">
+        <a href="#home" className="logo" onClick={close}>
+          <img src="/min.svg" width="76" height="40" alt="Yan Min" />
+        </a>
+        <button type="button" className="toggle" onClick={() => setOpen(!open)}
+          aria-expanded={open} aria-controls="links" aria-label={open ? "Close menu" : "Open menu"}>
+          <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d={open ? "M5 5l14 14m0-14L5 19" : "M2 8h20M2 16h20"} />
+          </svg>
+        </button>
+        <nav id="links" aria-label="Main" className={open ? "open" : ""} onClick={close}>
+          <a href="#workexperience">Experience</a>
+          <a href="#publication">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#aboutme">About</a>
+        </nav>
+        <a className="contact" href={"mailto:" + email} onClick={close}>Get in touch <Arrow /></a>
+      </div>
+    </header>
   );
-});
-
-export default Navigation;
+}

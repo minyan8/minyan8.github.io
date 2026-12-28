@@ -1,83 +1,44 @@
 import React from "react";
-import { Container, Row, Col, Card } from "react-bootstrap";
+import { papers, scholar } from "../../editable-stuff/config";
+import { Arrow } from "../Navbar";
 
-const Publication = ({ publication }) => {
+function Authors({ authors, contribution }) {
+  const [before, after] = authors.split("Yan Min");
   return (
-    <div id="publication" className="py-5 bg-white">
-      <Container className="py-5">
-        <div className="text-center mb-5">
-          <span className="text-eyebrow">Research</span>
-          <h2 className="display-3 fw-bold text-primary">
-            {publication.heading}
-          </h2>
-          <p
-            className="lead text-secondary mx-auto mt-3"
-            style={{ maxWidth: "700px" }}
-          >
-            {publication.message}
-          </p>
-        </div>
-        <Row className="g-4 justify-content-center">
-          {publication.items.map((item, index) => (
-            <Col
-              md={6}
-              lg={6}
-              className="d-flex align-items-stretch"
-              key={index}
-            >
-              <Card
-                className="h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift"
-                style={{ transition: "transform 0.2s" }}
-              >
-                <div
-                  className="overflow-hidden bg-secondary"
-                  style={{
-                    minHeight: "240px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Card.Img
-                    variant="top"
-                    src={item.img}
-                    style={{
-                      width: "100%",
-                      height: "auto",
-                      objectFit: "contain",
-                      transition: "transform 0.3s",
-                    }}
-                    className="hover-zoom"
-                  />
-                </div>
-                <Card.Body className="p-4 d-flex flex-column">
-                  <Card.Title className="h5 fw-bold mb-3">
-                    {item.title}
-                  </Card.Title>
-                  <Card.Text
-                    className="text-secondary mb-4 flex-grow-1"
-                    style={{ fontSize: "15px" }}
-                  >
-                    {item.description}
-                  </Card.Text>
-                  <div className="mt-auto">
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-apple-outline btn-sm"
-                    >
-                      Read Paper
-                    </a>
-                  </div>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
-        </Row>
-      </Container>
-    </div>
+    <p className="authors">
+      <span>{before}<strong>Yan Min</strong>{after}</span>
+      {contribution && <small>{contribution}</small>}
+    </p>
   );
-};
+}
 
-export default Publication;
+export default function Publication() {
+  return (
+    <section id="publication" className="wrap section" aria-labelledby="research-heading">
+      <div className="headline">
+        <h2 id="research-heading">Selected research</h2>
+        <a href={scholar}>Google Scholar <Arrow /></a>
+      </div>
+      <div className="papers">
+        {papers.map(paper => (
+          <article key={paper.url}>
+            <div className="venue">
+              {paper.venue}
+              {paper.note && <span>{paper.note}</span>}
+            </div>
+            <div>
+              <h3><a href={paper.url}>{paper.title}</a></h3>
+              <Authors authors={paper.authors} contribution={paper.contribution} />
+              <p className="finding">{paper.summary}</p>
+            </div>
+            <div className="paper-links">
+              <a href={paper.url} aria-label={`Paper · ${paper.title}`}>Paper <Arrow /></a>
+              {paper.code && <a href={paper.code} aria-label={`Code · ${paper.title}`}>Code <Arrow /></a>}
+              {paper.project && <a href={paper.project} aria-label={`Project · ${paper.title}`}>Project <Arrow /></a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

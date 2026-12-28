@@ -1,113 +1,25 @@
 import React from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import {
-  navBar,
-  mainBody,
-  about,
-  repos,
-  leadership,
-  skills,
-  getInTouch,
-  experiences,
-  jobs,
-  publication,
-} from "./editable-stuff/config.js";
-import MainBody from "./components/home/MainBody";
-import AboutMe from "./components/home/AboutMe";
-import Project from "./components/home/Project";
-import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
-import Skills from "./components/home/Skills";
-// import { Blog } from "./components/blog/Blog";
-// import BlogPost from "./components/blog/BlogPost";
-import GetInTouch from "./components/home/GetInTouch.jsx";
-import Leadership from "./components/home/Leadership.jsx";
+import MainBody from "./components/home/MainBody";
+import WorkExperience from "./components/home/jobs";
+import Publication from "./components/home/pub";
+import Project from "./components/home/Project";
+import AboutMe from "./components/home/AboutMe";
+import Footer from "./components/Footer";
 
-import WorkExperience from "./components/home/jobs.jsx";
-import Publication from "./components/home/pub.jsx";
-
-import Experience from "./components/home/Experience";
-
-const Home = React.forwardRef((props, ref) => {
+export default function App() {
   return (
     <>
-      <MainBody
-        gradient={mainBody.gradientColors}
-        title={`${mainBody.firstName} ${mainBody.middleName} ${mainBody.lastName}`}
-        message={mainBody.message}
-        icons={mainBody.icons}
-        ref={ref}
-      />
-      {about.show && (
-        <AboutMe
-          heading={about.heading}
-          message={about.message}
-          link={about.imageLink}
-          imgSize={about.imageSize}
-          resume={about.resume}
-        />
-      )}
-      {experiences.show && <Experience experiences={experiences} />}
-      {jobs.show && (
-        <div id="workexperience">
-          <WorkExperience />
-        </div>
-      )}
-      {publication.show && (
-        <div id="publication">
-          <Publication publication={publication} />
-        </div>
-      )}
-      {repos.show && (
-        <Project
-          heading={repos.heading}
-          username={repos.gitHubUsername}
-          length={repos.reposLength}
-          specfic={repos.specificRepos}
-        />
-      )}
-      {leadership.show && (
-        <Leadership
-          heading={leadership.heading}
-          message={leadership.message}
-          img={leadership.images}
-          imageSize={leadership.imageSize}
-        />
-      )}
-      {skills.show && (
-        <Skills
-          heading={skills.heading}
-          hardSkills={skills.hardSkills}
-          softSkills={skills.softSkills}
-          languages={skills.languages}
-        />
-      )}
+      <a className="skip" href="#workexperience">Skip to experience</a>
+      <Navbar />
+      <main>
+        <MainBody />
+        <WorkExperience />
+        <Publication />
+        <Project />
+        <AboutMe />
+      </main>
+      <Footer />
     </>
   );
-});
-
-const App = () => {
-  const titleRef = React.useRef();
-
-  return (
-    <BrowserRouter basename={process.env.PUBLIC_URL + "/"}>
-      {navBar.show && <Navbar ref={titleRef} />}
-      <Routes>
-        <Route path="/" exact element={<Home ref={titleRef} />} />
-      </Routes>
-      {/* {false && <Route path="/blog" exact component={Blog} />}
-      {false && <Route path="/blog/:id" component={BlogPost} />} */}
-      <Footer>
-        {getInTouch.show && (
-          <GetInTouch
-            heading={getInTouch.heading}
-            message={getInTouch.message}
-            email={getInTouch.email}
-          />
-        )}
-      </Footer>
-    </BrowserRouter>
-  );
-};
-
-export default App;
+}
